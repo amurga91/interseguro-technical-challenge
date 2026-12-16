@@ -4,7 +4,7 @@ Solución a tres retos: traductor de endosos, rutas óptimas de grúas y redise�
 
 **Autor:** Andrés Marcos Murga Robles
 
-> **Estado:** diseño definido, implementación en curso. Actualizar esta sección antes de entregar.
+> **Estado:** API de endosos y API de rutas implementadas y probadas en local; frontend, despliegue y diagrama en curso. Actualizar esta sección antes de entregar.
 
 ## 1. Entregables
 
@@ -39,11 +39,10 @@ flowchart LR
 │   ├── src/{routes,controllers,services,repositories,entities,models,mappers}
 │   └── test/
 ├── route-service/
-│   ├── cmd/api/
-│   └── internal/{handler,service,dijkstra,auth}
+│   ├── cmd/server/
+│   └── internal/{httpapi,service,routing,auth}
 ├── frontend/
-├── architecture/
-└── docker-compose.yml
+└── architecture/
 ```
 
 ## 3. Ejercicio 1: traductor de endosos
@@ -73,6 +72,7 @@ erDiagram
         int version
         boolean active
         string event_description
+        json required_inputs
     }
     TEMPLATE_FIELD {
         int id PK
@@ -181,7 +181,7 @@ El grafo llega en cada solicitud, por lo que puede cambiar sin tocar el código.
 | 200 | Ruta encontrada |
 | 400 | Sin bases, nodos inexistentes o distancias negativas |
 | 401 | Token ausente o inválido |
-| 422 | Destino no alcanzable desde ninguna base |
+| 404 | Destino no alcanzable desde ninguna base (`UNREACHABLE`) |
 
 ## 5. Ejercicio 3: préstamos de renta particular
 
@@ -259,23 +259,33 @@ flowchart LR
 
 - `POST /api/v1/auth/login` en el servicio de endosos emite un JWT con expiración de 1 hora.
 - Ambas APIs validan firma y expiración con un secreto configurado por entorno.
-- CORS limitado al frontend.
+- El servicio de rutas valida el token emitido por el de endosos (secreto compartido).
+- CORS configurable por variable de entorno; en producción se limita a la URL del frontend.
 
 ## 8. Ejecución local
 
-Disponible cuando se complete la implementación.
-
 ```bash
-cp .env.example .env
-docker compose up --build
+# Endosos (puerto 3000)
+cd endorsement-service
+npm install
+cp .env.example .env      # completar DATABASE_URL, JWT_SECRET y credenciales de prueba
+npm run seed
+npm run dev
+
+# Rutas (puerto 8080), con el mismo JWT_SECRET
+cd route-service
+JWT_SECRET=<mismo valor> go run ./cmd/server
 ```
 
-| Variable | Uso |
-|---|---|
-| `DATABASE_URL` | Conexión a PostgreSQL |
-| `JWT_SECRET` | Firma de tokens |
-| `DEMO_USER`, `DEMO_PASSWORD` | Acceso de revisión |
-| `CORS_ORIGIN` | URL del frontend |
+| Variable | Servicio | Uso |
+|---|---|---|
+| `DATABASE_URL` | Endosos | Conexión a PostgreSQL |
+| `JWT_SECRET` | Ambos | Firma y validación de tokens |
+| `DEMO_USER`, `DEMO_PASSWORD` | Endosos | Acceso de revisión |
+| `CORS_ORIGIN` | Endosos | URL del frontend |
+| `PORT`, `ALLOWED_ORIGIN` | Rutas | Puerto y origen CORS permitido |
+
+Pruebas: `npm test` (endosos) y `go test ./...` (rutas).
 
 ## 9. Pruebas previstas
 
@@ -285,10 +295,10 @@ docker compose up --build
 
 ## 10. Plan de desarrollo
 
-- [ ] API de endosos, migraciones y datos iniciales
-- [ ] API de rutas
+- [x] API de endosos, migraciones y datos iniciales
+- [x] API de rutas
 - [ ] Frontend
-- [ ] Pruebas unitarias
+- [x] Pruebas unitarias (endosos y rutas)
 - [ ] Docker y despliegue
 - [ ] Diagrama en draw.io
 - [ ] Verificar enlaces y credenciales
