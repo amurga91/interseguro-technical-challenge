@@ -4,18 +4,20 @@ Solución a tres retos: traductor de endosos, rutas óptimas de grúas y redise�
 
 **Autor:** Andrés Marcos Murga Robles
 
-> **Estado:** API de endosos y API de rutas implementadas y probadas en local; frontend, despliegue y diagrama en curso. Actualizar esta sección antes de entregar.
+> **Estado:** APIs y frontend desplegados en Render; diseño TO-BE de préstamos documentado.
 
 ## 1. Entregables
 
 | Recurso | Enlace |
 |---|---|
-| Frontend | Pendiente |
-| API de endosos | Pendiente |
-| API de rutas | Pendiente |
-| Diagrama de préstamos (draw.io) | Pendiente: `architecture/prestamos-tobe.drawio` |
+| Frontend | https://reto-interseguro-amurga91.onrender.com |
+| API de endosos | https://endorsement-service.onrender.com |
+| API de rutas | https://rutas-amurga91.onrender.com |
+| Diagrama de préstamos (draw.io) | [`architecture/prestamos-tobe.drawio`](architecture/prestamos-tobe.drawio) |
 
 Las credenciales de revisión se envían por correo y no se guardan en el repositorio.
+
+> **Nota:** en la capa gratuita de Render los servicios web se duermen tras 15 minutos sin tráfico, por lo que la primera petición puede tardar cerca de un minuto.
 
 ## 2. Vista general
 
@@ -27,11 +29,11 @@ flowchart LR
     E --> DB[(PostgreSQL)]
 ```
 
-| Componente | Tecnología | Despliegue previsto |
+| Componente | Tecnología | Despliegue |
 |---|---|---|
-| Frontend | React + Vite | Cloud Run |
-| Endosos | Node.js, Hapi, TypeORM | Cloud Run |
-| Rutas | Go | Cloud Run |
+| Frontend | React + Vite | Render (Static Site) |
+| Endosos | Node.js, Hapi, TypeORM | Render (Web Service, Docker) |
+| Rutas | Go | Render (Web Service, Docker) |
 | Base de datos | PostgreSQL | Neon (capa gratuita) |
 
 ```text
@@ -68,50 +70,57 @@ erDiagram
     TEMPLATE {
         int id PK
         string product
-        string endorsement_type
+        string endorsementType
         int version
         boolean active
-        string event_description
-        json required_inputs
+        string eventDescription
+        json requiredInputs
     }
     TEMPLATE_FIELD {
         int id PK
-        int template_id FK
+        int templateId FK
         string label
-        string source_field
-        string default_value
+        string sourceField
+        string defaultValue
         boolean required
         int position
     }
     TEMPLATE_EVENT {
         int id PK
-        int template_id FK
+        int templateId FK
         string description
-        int order_event
+        int orderEvent
     }
 ```
 
-Restricciones: `(product, endorsement_type, version)` único y una sola versión activa por producto y tipo.
+Restricciones: `(product, endorsementType, version)` único y una sola versión activa por producto y tipo.
 
 ### Reglas de transformación
 
 Cada elemento de `dynamicData` sale de una fila de `template_field`, ordenada por `position`:
 
-1. Si hay `source_field` y el dato llegó, se usa ese dato.
-2. Si no, se usa `default_value`.
+1. Si hay `sourceField` y el dato llegó, se usa ese dato.
+2. Si no, se usa `defaultValue`.
 3. Si es obligatorio y no hay ninguno de los dos, se responde `422`.
 
 | Etiqueta | Campo origen | Valor por defecto |
 |---|---|---|
-| ProductosVida | producto | |
-| NombreUsuario | usuario | |
-| NumeroPolizaEndoso | policyNumber | |
-| TipoEndosoPol | | Endoso Simple |
-| ResponsableAtencion | | SAC |
-| EndososSimplesSACRumbo | | TES008 |
-| FechaEfectiva | fechaEfectiva | |
+| ProductosVida | producto |  |
+| NombreUsuario | usuario |  |
+| NumeroPolizaEndoso | policyNumber |  |
+| TipoEndosoPol |  | Endoso Simple |
+| ResponsableAtencion |  | SAC |
+| EndosoModifPrima |  | Si |
+| InicioVigenciaEndoso |  | Default |
+| TipoVigenciaEndoso |  | (vacío) |
+| EndososSimplesSACRumbo |  | TES008 |
+| FechaSolicitud | fechaSolicitud |  |
+| FechaCliente | fechaCliente |  |
+| FechaEfectiva | fechaEfectiva |  |
 
 La estructura externa del core (`productEntity`, `riskUnitEntities`, etc.) está en el mapper. Los campos, valores, orden y eventos están en la base de datos.
+
+Para probarlo, `endorsement-service/sql/nueva-plantilla.sql` agrega el tipo de demostración `CambioMoneda` solo con datos.
 
 **Extensibilidad:** un producto o tipo de endoso que use la misma estructura se agrega solo con datos. Una estructura externa distinta requeriría cambios en el mapper.
 
@@ -192,18 +201,45 @@ El flujo es síncrono. El proxy responde 502, pero `admwr` sigue procesando. El 
 ### Arquitectura propuesta
 
 ```mermaid
-flowchart LR
-    C[Cliente] --> F[Zona Segura]
-    F -->|Idempotency-Key| B[Backend Node<br/>Cloud Run]
-    B -->|solicitud + outbox| M[(MongoDB<br/>portal-db)]
-    P[Publicador programado] --> M
-    P --> Q[Cloud Tasks]
-    Q --> W[Worker<br/>Cloud Run]
-    W -->|requestId| A[admwr-api<br/>INARI]
-    A --> S[(SQL Server<br/>requestId único)]
-    W --> M
-    J[Conciliador programado] --> M
-    J --> A
+flowchart TD
+    C[Cliente de Renta Particular] -->|Solicita préstamo| PX[Proxy]
+    PX --> F[Zona Segura frontend<br/>Cloud Run]
+    F -->|POST + Idempotency-Key<br/>202 + operationId, polling| B[Backend Node<br/>Cloud Run]
+    B -->|tx: solicitud + outbox| M[(MongoDB portal-db)]
+    B --> SM[Secret Manager]
+    S1[Cloud Scheduler] --> P[Publicador del outbox<br/>Cloud Run job]
+    P -->|lee eventos pendientes| M
+    P -->|encola, deduplicado| Q[Cloud Tasks]
+    Q -->|HTTP + OIDC| W[Worker<br/>Cloud Run + circuit breaker]
+    W -->|COMPLETED / FAILED / UNKNOWN| M
+    W --> L[Cloud Logging + Monitoring]
+    S2[Cloud Scheduler] --> J[Conciliador<br/>Cloud Run job]
+    J -->|resuelve UNKNOWN o MANUAL_REVIEW| M
+    subgraph VCE[IS-VCE, red privada / VPN]
+        A[admwr-api INARI]
+        DB[(SQL Server Tauro<br/>requestId único)]
+        U[ultimus-api]
+        AD[ADMWR .NET forms]
+    end
+    W -->|desembolso con requestId| A
+    J -->|consulta por requestId| A
+    A -->|guarda / consulta| DB
+    A -->|incidente de pago| U
+    U --> EXT[Ultimus / Exactus y SFTP bancos]
+    O[Equipo de Operaciones] -->|consulta y revisión manual| AD
+```
+
+### Estados del préstamo
+
+```mermaid
+stateDiagram-v2
+    PENDING --> PROCESSING: worker toma la solicitud
+    PROCESSING --> COMPLETED: admwr confirma
+    PROCESSING --> FAILED: admwr rechaza
+    PROCESSING --> UNKNOWN: timeout / 502
+    UNKNOWN --> COMPLETED: existe desembolso
+    UNKNOWN --> FAILED: no existe
+    UNKNOWN --> MANUAL_REVIEW: intentos agotados
 ```
 
 ### Flujo
@@ -254,6 +290,7 @@ flowchart LR
 | Cloud Tasks | Control de ritmo, concurrencia y reintentos | Kafka (sobredimensionado), Redis (más operación) |
 | Plantillas en tablas | Extensibilidad y orden explícito | Reglas fijas en código |
 | Respuesta 202 | Desacopla al cliente de la latencia | Flujo síncrono |
+| Render (capa gratuita) | Despliegue con Docker y Git, sin tarjeta y dentro del plazo | Cloud Run (requiere facturación activa) |
 
 ## 7. Seguridad de las APIs (ejercicios 1 y 2)
 
@@ -275,7 +312,14 @@ npm run dev
 # Rutas (puerto 8080), con el mismo JWT_SECRET
 cd route-service
 JWT_SECRET=<mismo valor> go run ./cmd/server
+
+# Frontend (http://localhost:5173)
+cd frontend
+npm install
+npm run dev
 ```
+
+En desarrollo, el frontend llama a las APIs a través de un proxy de Vite, sin configurar CORS.
 
 | Variable | Servicio | Uso |
 |---|---|---|
@@ -284,21 +328,37 @@ JWT_SECRET=<mismo valor> go run ./cmd/server
 | `DEMO_USER`, `DEMO_PASSWORD` | Endosos | Acceso de revisión |
 | `CORS_ORIGIN` | Endosos | URL del frontend |
 | `PORT`, `ALLOWED_ORIGIN` | Rutas | Puerto y origen CORS permitido |
+| `VITE_ENDORSEMENT_API_URL`, `VITE_ROUTE_API_URL` | Frontend | URLs de las APIs (solo al compilar para producción) |
 
 Pruebas: `npm test` (endosos) y `go test ./...` (rutas).
 
-## 9. Pruebas previstas
+### Despliegue en Render
 
-- **Endosos:** ejemplo completo, orden, valores por defecto, plantilla inexistente y campo faltante.
-- **Rutas:** ruta directa, con nodos intermedios, varias bases, destino inalcanzable y distancia negativa.
-- **Seguridad:** solicitud sin token o con token vencido.
+| Servicio | Tipo | Directorio raíz | Variables |
+|---|---|---|---|
+| API de endosos | Web Service (Docker) | `endorsement-service` | Las de su `.env.example` |
+| API de rutas | Web Service (Docker) | `route-service` | `JWT_SECRET`, `ALLOWED_ORIGIN` |
+| Frontend | Static Site | `frontend` | `VITE_ENDORSEMENT_API_URL`, `VITE_ROUTE_API_URL` |
 
-## 10. Plan de desarrollo
+- El frontend se compila con `npm ci && npm run build` y publica la carpeta `dist`.
+- Los secretos de producción se configuran como variables de entorno en Render y no se guardan en el repositorio.
+- `JWT_SECRET` debe ser el mismo en las dos APIs y distinto del de desarrollo.
+- En producción, `ALLOWED_ORIGIN` y el CORS de endosos se limitan a la URL del frontend.
 
-- [x] API de endosos, migraciones y datos iniciales
+## 9. Pruebas
+
+- **Endosos** (`npm test`): traducción del ejemplo respetando orden y valores por defecto, solicitud sin token (401), plantilla inexistente (404), campo obligatorio faltante (422) y formato inválido (400).
+- **Rutas** (`go test ./...`):
+  - Algoritmo: ejemplo del enunciado, elección de la base más cercana entre varias, rutas de varios saltos, respeto del sentido de las aristas, destino no alcanzable, accidente en una base, empate entre bases y validaciones (sin bases, nodos inexistentes, distancia negativa).
+  - Seguridad: token válido, expirado, con firma incorrecta, malformado y con algoritmo `none`.
+  - API: respuesta 200 con el ejemplo del enunciado, 401, 404 (`UNREACHABLE`) y 400.
+
+## 10. Avance
+
+- [x] API de endosos y datos iniciales (tablas creadas por el seed; migraciones pendientes para producción)
 - [x] API de rutas
-- [ ] Frontend
+- [x] Frontend
 - [x] Pruebas unitarias (endosos y rutas)
-- [ ] Docker y despliegue
-- [ ] Diagrama en draw.io
-- [ ] Verificar enlaces y credenciales
+- [x] Docker y despliegue
+- [x] Diagrama en draw.io
+- [x] Verificar enlaces y credenciales
