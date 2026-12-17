@@ -11,13 +11,17 @@ Solución a tres retos: traductor de endosos, rutas óptimas de grúas y redise�
 | Recurso | Enlace |
 |---|---|
 | Frontend | https://reto-interseguro-amurga91.onrender.com |
-| API de endosos | https://endorsement-service.onrender.com |
-| API de rutas | https://rutas-amurga91.onrender.com |
-| Diagrama de préstamos (draw.io) | [`architecture/prestamos-tobe.drawio`](architecture/prestamos-tobe.drawio) |
+| API de endosos (estado) | https://endorsement-service.onrender.com/health |
+| API de rutas (estado) | https://rutas-amurga91.onrender.com/health |
+| Documento de arquitectura (draw.io) | [`architecture/prestamos-tobe.drawio`](architecture/prestamos-tobe.drawio) |
 
 Las credenciales de revisión se envían por correo y no se guardan en el repositorio.
 
-> **Nota:** en la capa gratuita de Render los servicios web se duermen tras 15 minutos sin tráfico, por lo que la primera petición puede tardar cerca de un minuto.
+> **Nota:** en la capa gratuita de Render los servicios web se duermen tras 15 minutos sin tráfico, por lo que la primera petición puede tardar un minuto o más.
+
+La raíz (`/`) de cada API responde 404 porque no define ninguna ruta.
+
+El documento de arquitectura tiene tres páginas: diseño TO-BE de préstamos, despliegue en Render de los ejercicios 1 y 2, y vista ejecutiva.
 
 ## 2. Vista general
 
