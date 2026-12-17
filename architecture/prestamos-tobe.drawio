@@ -1,130 +1,256 @@
-<mxfile host="app.diagrams.net" agent="opencode" version="24.0.0" type="device">
-  <diagram id="prestamos-tobe" name="TO BE - Préstamos">
-    <mxGraphModel dx="1920" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1120" math="0" shadow="0">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6" pages="2">
+  <diagram id="prestamos-tobe" name="Préstamos - TOBE">
+    <mxGraphModel dx="2329" dy="1138" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1120" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <!-- Título -->
-        <mxCell id="title" value="Arquitectura TO BE — Préstamos de Renta Particular" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#1A1A1A;" vertex="1" parent="1">
-          <mxGeometry x="30" y="20" width="1200" height="40" as="geometry" />
+        <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4da3f7;strokeColor=none;fontColor=#ffffff;fontSize=14;align=left;spacingLeft=40;" value="&lt;b&gt;HLD TO-BE: Préstamos de Renta Particular (asíncrono e idempotente)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="1900" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="Desacoplar la experiencia del cliente de la latencia de INARI y eliminar la duplicidad de desembolsos mediante idempotencia, outbox y un requestId único." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="30" y="62" width="1820" height="30" as="geometry" />
+        <mxCell id="lane" parent="1" style="rounded=0;fillColor=#dae8fc;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1000" width="90" y="55" as="geometry" />
         </mxCell>
-
-        <!-- Zonas -->
-        <mxCell id="z-cliente" value="Zona Segura (cliente)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;dashed=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;fontSize=12;arcSize=3;" vertex="1" parent="1">
-          <mxGeometry x="30" y="125" width="220" height="620" as="geometry" />
+        <mxCell id="gcp" parent="1" style="text;html=1;fontSize=11;align=left;" value="&lt;b&gt;Google Cloud Platform&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="200" x="100" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="z-servicios" value="GCP — Servicios síncronos y programados" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;dashed=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;fontSize=12;arcSize=3;" vertex="1" parent="1">
-          <mxGeometry x="300" y="125" width="420" height="620" as="geometry" />
+        <mxCell id="cli" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=10;fillColor=#999999;strokeColor=#666666;" value="Clientes de&lt;br&gt;Renta Particular" vertex="1">
+          <mxGeometry height="70" width="40" x="20" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="z-datos" value="Datos" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;dashed=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;fontSize=12;arcSize=3;" vertex="1" parent="1">
-          <mxGeometry x="780" y="125" width="300" height="620" as="geometry" />
+        <mxCell id="ops" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=10;fillColor=#999999;strokeColor=#666666;" value="Equipo de&lt;br&gt;Operaciones" vertex="1">
+          <mxGeometry height="70" width="40" x="20" y="700" as="geometry" />
         </mxCell>
-        <mxCell id="z-async" value="GCP — Procesamiento asíncrono" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;dashed=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=12;arcSize=3;" vertex="1" parent="1">
-          <mxGeometry x="1120" y="125" width="320" height="620" as="geometry" />
+        <mxCell id="url1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;" value="https://www.interseguro.pe/zona-segura&lt;br&gt;https://www.interseguro.pe/portal-admin" vertex="1">
+          <mxGeometry height="40" width="250" x="110" y="230" as="geometry" />
         </mxCell>
-        <mxCell id="z-inari" value="INARI — VMWARE (red privada)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;dashed=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;fontSize=12;arcSize=3;" vertex="1" parent="1">
-          <mxGeometry x="1480" y="125" width="390" height="620" as="geometry" />
+        <mxCell id="url2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;" value="https://www.interseguro.pe/ADMWR&lt;br&gt;https://www.interseguro.pe/admwr-api" vertex="1">
+          <mxGeometry height="40" width="250" x="110" y="680" as="geometry" />
         </mxCell>
-
-        <!-- Nodos: cliente -->
-        <mxCell id="cliente" value="&lt;b&gt;Cliente&lt;/b&gt;&lt;br&gt;&lt;i&gt;Zona Segura (navegador)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="55" y="215" width="170" height="70" as="geometry" />
+        <mxCell id="px1" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="Proxy" vertex="1">
+          <mxGeometry height="35" width="100" x="190" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="frontend" value="&lt;b&gt;Frontend / BFF&lt;/b&gt;&lt;br&gt;Zona Segura&lt;br&gt;&lt;i&gt;genera Idempotency-Key&lt;br&gt;por operación&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="55" y="390" width="170" height="100" as="geometry" />
+        <mxCell id="px2" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="Proxy" vertex="1">
+          <mxGeometry height="35" width="100" x="190" y="750" as="geometry" />
         </mxCell>
-        <mxCell id="nota-cliente" value="El cliente puede reintentar sin riesgo: la misma Idempotency-Key devuelve la misma operación." style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=10;fontColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
-          <mxGeometry x="55" y="550" width="170" height="110" as="geometry" />
+        <mxCell id="zpz" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f6ea;strokeColor=#c9d6b8;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="INTERSEGURO-ZONA-PRIVADA" vertex="1">
+          <mxGeometry height="400" width="720" x="420" y="80" as="geometry" />
         </mxCell>
-
-        <!-- Nodos: servicios -->
-        <mxCell id="backend" value="&lt;b&gt;Backend Node&lt;/b&gt;&lt;br&gt;Cloud Run&lt;br&gt;&lt;i&gt;valida identidad,&lt;br&gt;permisos y datos&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="355" y="205" width="160" height="95" as="geometry" />
+        <mxCell id="zs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#000000;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;arcSize=6;" value="&lt;b&gt;Zona Segura&lt;/b&gt;" vertex="1">
+          <mxGeometry height="300" width="620" x="480" y="140" as="geometry" />
         </mxCell>
-        <mxCell id="publicador" value="&lt;b&gt;Publicador programado&lt;/b&gt;&lt;br&gt;Cloud Scheduler&lt;br&gt;&lt;i&gt;toma eventos outbox&lt;br&gt;pendientes&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="540" y="205" width="155" height="95" as="geometry" />
+        <mxCell id="front" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="&amp;lt;&amp;lt;view&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;zona-segura-frontend&lt;/b&gt;&lt;br&gt;Cloud Run (Vue)&lt;br&gt;genera Idempotency-Key" vertex="1">
+          <mxGeometry height="70" width="190" x="520" y="220" as="geometry" />
         </mxCell>
-        <mxCell id="conciliador" value="&lt;b&gt;Conciliador programado&lt;/b&gt;&lt;br&gt;Cloud Scheduler&lt;br&gt;&lt;i&gt;resuelve estados&lt;br&gt;UNKNOWN / MANUAL_REVIEW&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="440" y="490" width="180" height="100" as="geometry" />
+        <mxCell id="back" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;zona-segura-backend&lt;/b&gt;&lt;br&gt;Cloud Run (Node)&lt;br&gt;valida y registra la solicitud" vertex="1">
+          <mxGeometry height="70" width="190" x="850" y="220" as="geometry" />
         </mxCell>
-        <mxCell id="nota-backend" value="&lt;b&gt;Respuesta desacoplada&lt;/b&gt;&lt;br&gt;Guarda solicitud + outbox en una transacción y responde &lt;b&gt;202 Accepted&lt;/b&gt; con el identificador de operación." style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=10;fontColor=#333333;align=left;spacingLeft=8;" vertex="1" parent="1">
-          <mxGeometry x="355" y="360" width="160" height="110" as="geometry" />
+        <mxCell id="pdb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="&amp;lt;&amp;lt;database&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;portal-db&lt;/b&gt; (MongoDB, Compute Engine)&lt;br&gt;solicitud + outbox + estado&lt;br&gt;índices únicos: idempotencia y préstamo en curso por póliza" vertex="1">
+          <mxGeometry height="90" width="220" x="870" y="330" as="geometry" />
         </mxCell>
-
-        <!-- Nodos: datos -->
-        <mxCell id="mongodb" value="&lt;b&gt;MongoDB&lt;/b&gt;&lt;br&gt;portal-db (replica set)&lt;br&gt;solicitudes · outbox · préstamos&lt;br&gt;&lt;br&gt;&lt;b&gt;Índices:&lt;/b&gt;&lt;br&gt;• único: idempotencyKey&lt;br&gt;• único parcial: 1 préstamo&lt;br&gt;en curso por póliza" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="1">
-          <mxGeometry x="805" y="230" width="250" height="155" as="geometry" />
+        <mxCell id="n202" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;" value="&lt;b&gt;Responde 202 Accepted&lt;/b&gt; con operationId.&lt;br&gt;El cliente consulta el estado." vertex="1">
+          <mxGeometry height="50" width="190" x="520" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="estados" value="&lt;b&gt;Estados del préstamo&lt;/b&gt;&lt;br&gt;PENDING · PROCESSING&lt;br&gt;COMPLETED · FAILED&lt;br&gt;UNKNOWN · MANUAL_REVIEW&lt;br&gt;&lt;br&gt;&lt;i&gt;UNKNOWN y MANUAL_REVIEW siguen contando como préstamo en curso.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=10;fontColor=#333333;align=left;spacingLeft=10;" vertex="1" parent="1">
-          <mxGeometry x="805" y="455" width="250" height="140" as="geometry" />
+        <mxCell id="zmvp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f6ea;strokeColor=#c9d6b8;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="GCP-MVP" vertex="1">
+          <mxGeometry height="400" width="520" x="1160" y="80" as="geometry" />
         </mxCell>
-
-        <!-- Nodos: async -->
-        <mxCell id="tasks" value="&lt;b&gt;Cloud Tasks&lt;/b&gt;&lt;br&gt;cola con concurrencia&lt;br&gt;limitada y reintentos&lt;br&gt;&lt;i&gt;con backoff&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1180" y="205" width="200" height="95" as="geometry" />
+        <mxCell id="obs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="Secret Manager · Cloud Logging · Monitoring&lt;br&gt;Correlation ID y alertas" vertex="1">
+          <mxGeometry height="60" width="200" x="1190" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="worker" value="&lt;b&gt;Worker&lt;/b&gt;&lt;br&gt;Cloud Run&lt;br&gt;&lt;i&gt;requestId estable&lt;br&gt;transición atómica de estado&lt;br&gt;reintentos + backoff&lt;br&gt;circuit breaker hacia INARI&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1180" y="405" width="200" height="130" as="geometry" />
+        <mxCell id="ctask" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="&amp;lt;&amp;lt;queue&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Cloud Tasks&lt;/b&gt;&lt;br&gt;ritmo, concurrencia y reintentos" vertex="1">
+          <mxGeometry height="60" width="200" x="1190" y="240" as="geometry" />
         </mxCell>
-
-        <!-- Nodos: INARI -->
-        <mxCell id="admwr" value="&lt;b&gt;admwr-api&lt;/b&gt;&lt;br&gt;INARI · VMWARE&lt;br&gt;&lt;i&gt;acepta requestId y permite&lt;br&gt;consultar el resultado&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1565" y="230" width="220" height="100" as="geometry" />
+        <mxCell id="pub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="&amp;lt;&amp;lt;job&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Publicador programado&lt;/b&gt;&lt;br&gt;Cloud Scheduler + Cloud Run" vertex="1">
+          <mxGeometry height="60" width="200" x="1190" y="350" as="geometry" />
         </mxCell>
-        <mxCell id="sqlserver" value="&lt;b&gt;SQL Server&lt;/b&gt;&lt;br&gt;restricción UNIQUE (requestId)&lt;br&gt;&lt;i&gt;se aplica antes de desembolsar&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B85450;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1565" y="465" width="220" height="110" as="geometry" />
+        <mxCell id="work" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;loan-worker&lt;/b&gt; (Cloud Run)&lt;br&gt;estado atómico, backoff, circuit breaker" vertex="1">
+          <mxGeometry height="60" width="210" x="1440" y="240" as="geometry" />
         </mxCell>
-
-        <!-- Conexiones -->
-        <mxCell id="e-cliente-frontend" value="1. Solicita desembolso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cliente" target="frontend">
+        <mxCell id="conc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="&amp;lt;&amp;lt;job&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Conciliador programado&lt;/b&gt;&lt;br&gt;resuelve UNKNOWN" vertex="1">
+          <mxGeometry height="60" width="210" x="1440" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="zvce" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f6ea;strokeColor=#c9d6b8;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="IS-VCE" vertex="1">
+          <mxGeometry height="500" width="1260" x="420" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="inari" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe9ec;strokeColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="VMWARE INARI (10.49.46.79)" vertex="1">
+          <mxGeometry height="420" width="640" x="480" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="tauro" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe9ec;strokeColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="TAURO (10.49.46.80)" vertex="1">
+          <mxGeometry height="170" width="500" x="1150" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="sftpz" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe9ec;strokeColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="SFTP S42VP (10.49.46.81)" vertex="1">
+          <mxGeometry height="220" width="500" x="1150" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="forms" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="ADMWR&lt;br&gt;.net forms" vertex="1">
+          <mxGeometry height="80" width="120" x="520" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="admwr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;admwr-api&lt;/b&gt; poolAdmwrApi&lt;br&gt;acepta requestId y expone consulta" vertex="1">
+          <mxGeometry height="70" width="220" x="760" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="ult" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ultimus-api&lt;/b&gt;&lt;br&gt;poolUltimusApi" vertex="1">
+          <mxGeometry height="70" width="220" x="760" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="adb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#e8710a;strokeWidth=3;fillColor=#fff2cc;fontSize=11;" value="&amp;lt;&amp;lt;database&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;admwr&lt;/b&gt; (SQL Server)&lt;br&gt;requestId único" vertex="1">
+          <mxGeometry height="75" width="220" x="1230" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="asb" parent="1" style="shape=folder;whiteSpace=wrap;html=1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=10;" value="&amp;lt;&amp;lt;SFTP_ASBANC&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="60" width="160" x="1230" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="zext" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cccccc;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontSize=11;" value="EXTERNAL SASS" vertex="1">
+          <mxGeometry height="940" width="170" x="1720" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ultimus" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="ULTIMUS" vertex="1">
+          <mxGeometry height="60" width="110" x="1750" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="exactus" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;strokeColor=#1a73e8;strokeWidth=2;fillColor=#ffffff;fontSize=11;" value="EXACTUS" vertex="1">
+          <mxGeometry height="60" width="110" x="1750" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="bancos" parent="1" style="shape=folder;whiteSpace=wrap;html=1;strokeColor=#e8a317;fillColor=#ffd966;fontSize=9;" value="SFTP&lt;br&gt;BBVA · BCP · IBK · SCOTIA" vertex="1">
+          <mxGeometry height="80" width="120" x="1750" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="cli" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="px1" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-frontend-backend" value="HTTPS · JWT&lt;br&gt;Idempotency-Key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="frontend" target="backend">
+        <mxCell id="e0b" edge="1" parent="1" source="ops" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="px2" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-backend-frontend" value="202 Accepted&lt;br&gt;+ operationId" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#555555;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="backend" target="frontend">
+        <mxCell id="e1" edge="1" parent="1" source="px1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="front" value="1 Solicitar préstamo (Idempotency-Key)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-backend-mongo" value="2. Transacción atómica:&lt;br&gt;solicitud + evento outbox" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="backend" target="mongodb">
+        <mxCell id="e2" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="back" value="2 Registrar préstamo">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-publicador-mongo" value="Lee outbox pendiente&lt;br&gt;y marca publicado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.08;entryDx=0;entryDy=0;" edge="1" parent="1" source="publicador" target="mongodb">
+        <mxCell id="e3" edge="1" parent="1" source="back" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pdb" value="3 Guardar solicitud + outbox (transacción)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-publicador-tasks" value="3. Encola eventos pendientes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.12;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="publicador" target="tasks">
+        <mxCell id="e4" edge="1" parent="1" source="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="pdb" value="4 Leer outbox pendiente">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-tasks-worker" value="4. POST + OIDC&lt;br&gt;requestId" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tasks" target="worker">
+        <mxCell id="e5" edge="1" parent="1" source="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="ctask" value="5 Encolar tarea">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-worker-mongo" value="Actualiza estado&lt;br&gt;y resultado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="worker" target="mongodb">
+        <mxCell id="e6" edge="1" parent="1" source="ctask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="work" value="6 Entregar (OIDC)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-worker-admwr" value="5. HTTPS · red privada&lt;br&gt;requestId estable&lt;br&gt;consulta antes de reintentar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="worker" target="admwr">
+        <mxCell id="e7" edge="1" parent="1" source="work" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="admwr" value="7 Ejecutar con requestId (red privada)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1665" y="270" />
+              <mxPoint x="1665" y="500" />
+              <mxPoint x="860" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="work" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=1;entryY=0.25;" target="pdb" value="10 Actualizar estado">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1545" y="200" />
+              <mxPoint x="1120" y="200" />
+              <mxPoint x="1120" y="352" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="conc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" target="admwr" value="11 Consultar resultado de UNKNOWN">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1545" y="510" />
+              <mxPoint x="947" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="admwr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="adb" value="8 Guardar / consultar préstamos">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-admwr-sql" value="Verifica / inserta&lt;br&gt;requestId único" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="admwr" target="sqlserver">
+        <mxCell id="e11" edge="1" parent="1" source="admwr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="ult" value="9 Generar incidente pago">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-conciliador-mongo" value="Consulta estados&lt;br&gt;UNKNOWN / en curso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="conciliador" target="mongodb">
+        <mxCell id="e12" edge="1" parent="1" source="ult" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" target="ultimus" value="Registrar incidente pago">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1700" y="864" />
+              <mxPoint x="1700" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ultimus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="exactus" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-conciliador-admwr" value="6. Consulta resultado&lt;br&gt;por requestId" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="conciliador" target="admwr">
+        <mxCell id="e14" edge="1" parent="1" source="ult" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="asb" value="Generar tramas ASBANC">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-
-        <!-- Notas inferiores -->
-        <mxCell id="flujo" value="&lt;b&gt;Flujo TO BE&lt;/b&gt;&lt;br&gt;&lt;br&gt;1. El frontend genera una clave de idempotencia por operación.&lt;br&gt;2. El backend valida identidad, permisos y datos.&lt;br&gt;3. En una transacción guarda la solicitud y el evento outbox en MongoDB.&lt;br&gt;4. Responde 202 Accepted con el identificador de operación.&lt;br&gt;5. El publicador envía los eventos pendientes a Cloud Tasks.&lt;br&gt;6. El worker llama a admwr con un requestId estable; antes de reintentar consulta el resultado.&lt;br&gt;7. El cliente consulta el estado; el conciliador resuelve UNKNOWN / MANUAL_REVIEW contra admwr.&lt;br&gt;&lt;br&gt;&lt;b&gt;Resultado:&lt;/b&gt; un solo desembolso por operación aunque el proxy de INARI responda 502 o el cliente reintente." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;spacingRight=12;arcSize=4;" vertex="1" parent="1">
-          <mxGeometry x="30" y="775" width="900" height="290" as="geometry" />
+        <mxCell id="e15" edge="1" parent="1" source="bancos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="asb" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="criterios" value="&lt;b&gt;Cómo cumple los criterios&lt;/b&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Escalabilidad:&lt;/b&gt; Cloud Run con autoescalado, Cloud Tasks desacopla el pico de tráfico y MongoDB replica set se reutiliza.&lt;br&gt;• &lt;b&gt;Resiliencia y reintentos:&lt;/b&gt; patrón outbox + publicador, reintentos con backoff y límite, circuit breaker hacia INARI y conciliador programado.&lt;br&gt;• &lt;b&gt;Concurrencia:&lt;/b&gt; índice único de idempotencia, índice único parcial de un préstamo en curso por póliza, transición atómica de estado y requestId único en SQL Server antes de desembolsar.&lt;br&gt;• &lt;b&gt;Seguridad:&lt;/b&gt; HTTPS, OIDC entre Cloud Tasks y el worker, red privada hacia INARI, secretos en Secret Manager, JWT/identidad en el backend y correlation ID.&lt;br&gt;• &lt;b&gt;Costo:&lt;/b&gt; servicios administrados de pago por uso (Cloud Run, Cloud Tasks, Cloud Scheduler, Secret Manager, Cloud Logging/Monitoring) y reutilización de MongoDB." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;spacingRight=12;arcSize=4;" vertex="1" parent="1">
-          <mxGeometry x="970" y="775" width="900" height="290" as="geometry" />
+        <mxCell id="e16" edge="1" parent="1" source="px2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="forms" value="Consultar préstamos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="forms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1a73e8;strokeWidth=2;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="admwr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;" value="&lt;b&gt;Leyenda:&lt;/b&gt; componentes en amarillo con borde naranja = nuevos o modificados en el TO-BE; en blanco con borde azul = existentes.&lt;br&gt;&lt;b&gt;Estados:&lt;/b&gt; PENDING, PROCESSING, COMPLETED, FAILED, UNKNOWN (timeout o 502, se consulta antes de reintentar), MANUAL_REVIEW. UNKNOWN y MANUAL_REVIEW cuentan como préstamo en curso.&lt;br&gt;&lt;b&gt;Duplicados:&lt;/b&gt; índice único de idempotencia y de préstamo en curso por póliza en MongoDB, y requestId único en SQL Server antes de desembolsar." vertex="1">
+          <mxGeometry height="60" width="1700" x="100" y="1030" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-</mxfile>
+  <diagram id="CiCU0rrlwrndXjSl4HNN" name="DESPLIEGUE-RENDER">
+    <mxGraphModel dx="1281" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wzTwascgucMGmODCT1r5-1" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="Arquitectura desplegada - Reto técnico Interseguro (ejercicios 1 y 2)" vertex="1">
+          <mxGeometry height="30" width="800" x="230.00004882812505" y="40.00002441406252" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Evaluador&lt;br&gt;(navegador)" vertex="1">
+          <mxGeometry height="80" width="40" x="240.00004882812505" y="350.0000244140625" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;arcSize=3;" value="RENDER (https://dashboard.render.com/)" vertex="1">
+          <mxGeometry height="620" width="760" x="360.00004882812505" y="100.00002441406252" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;Static Site - React + Vite&lt;br&gt;Login, editor JSON, pestañas&lt;br&gt;Endosos y Rutas de grúas&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;reto-interseguro-amurga91.onrender.com&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="220" x="390.00004882812505" y="320.0000244140625" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;endorsement-service&lt;/b&gt;&lt;br&gt;Web Service (Docker) - Node.js + Hapi + TypeORM&lt;br&gt;POST /api/v1/auth/login (emite JWT)&lt;br&gt;POST /api/v1/endorse/translate&lt;br&gt;GET /health&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Routes - Controller - Service - Repository - Mapper&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;endorsement-service.onrender.com&lt;/font&gt;" vertex="1">
+          <mxGeometry height="170" width="340" x="750.000048828125" y="140.00002441406252" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;route-service&lt;/b&gt;&lt;br&gt;Web Service (Docker) - Go&lt;br&gt;POST /api/v1/routes/optimal&lt;br&gt;GET /health&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Dijkstra multi-base (container/heap)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;rutas-amurga91.onrender.com&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="340" x="750.000048828125" y="490.0000244140625" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-7" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="JWT_SECRET compartido&lt;br&gt;(ambas APIs validan el mismo token)" vertex="1">
+          <mxGeometry height="60" width="240" x="800.000048828125" y="365.0000244140625" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;arcSize=6;" value="Neon (capa gratuita)" vertex="1">
+          <mxGeometry height="210" width="300" x="1200.000048828125" y="120.00002441406252" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-9" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" value="PostgreSQL&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;template (versión, activa)&lt;br&gt;template_field (orden, default)&lt;br&gt;template_event&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="220" x="1240.000048828125" y="165.00002441406252" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="GitHub&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;amurga91/interseguro-technical-challenge&lt;br&gt;(monorepo)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="1200.000048828125" y="500.0000244140625" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-11" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-2" style="endArrow=classic;html=1;" target="wzTwascgucMGmODCT1r5-4" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-12" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-4" style="endArrow=classic;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="wzTwascgucMGmODCT1r5-5" value="HTTPS: login y translate&lt;br&gt;(Bearer JWT)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-13" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-4" style="endArrow=classic;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="wzTwascgucMGmODCT1r5-6" value="HTTPS: routes/optimal&lt;br&gt;(Bearer JWT)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-14" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-5" style="endArrow=classic;html=1;" target="wzTwascgucMGmODCT1r5-9" value="TypeORM - TLS&lt;br&gt;(sslmode=require)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-15" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-10" style="endArrow=classic;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;" target="wzTwascgucMGmODCT1r5-3" value="despliegue automático&lt;br&gt;(Dockerfile por carpeta raíz)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-16" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-7" style="endArrow=none;html=1;dashed=1;" target="wzTwascgucMGmODCT1r5-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-17" edge="1" parent="1" source="wzTwascgucMGmODCT1r5-7" style="endArrow=none;html=1;dashed=1;" target="wzTwascgucMGmODCT1r5-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzTwascgucMGmODCT1r5-18" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=top;whiteSpace=wrap;" value="CORS: cada API limita el origen a la URL del frontend (CORS_ORIGIN / ALLOWED_ORIGIN).&lt;br&gt;Secretos solo como variables de entorno en Render; credenciales de revisión por correo." vertex="1">
+          <mxGeometry height="40" width="760" x="360.00004882812505" y="740.0000244140625" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+<diagram id="vista-ejecutiva" name="3. Vista ejecutiva"><mxGraphModel pageWidth="1200" pageHeight="600"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="v0" value="Vista ejecutiva de entregables - Reto técnico Interseguro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=13;fontSize=22;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="1120" height="40" as="geometry"/></mxCell><mxCell id="v1" value="&lt;b&gt;Ejercicio 1&lt;/b&gt;&lt;br&gt;Traductor de endosos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="80" width="360" height="60" as="geometry"/></mxCell><mxCell id="v2" value="&lt;b&gt;Tecnologías&lt;/b&gt;&lt;br&gt;Node.js, Hapi, TypeORM,&lt;br&gt;PostgreSQL (Neon), React, JWT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="152" width="360" height="90" as="geometry"/></mxCell><mxCell id="v3" value="&lt;b&gt;Responsabilidad&lt;/b&gt;&lt;br&gt;Transformar un JSON plano al formato del core según plantillas en base de datos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="254" width="360" height="90" as="geometry"/></mxCell><mxCell id="v4" value="&lt;b&gt;Entregable&lt;/b&gt;&lt;br&gt;Implementado y desplegado en Render&lt;br&gt;POST /api/v1/endorse/translate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="356" width="360" height="90" as="geometry"/></mxCell><mxCell id="v5" value="&lt;b&gt;Ejercicio 2&lt;/b&gt;&lt;br&gt;Rutas óptimas de grúas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="420" y="80" width="360" height="60" as="geometry"/></mxCell><mxCell id="v6" value="&lt;b&gt;Tecnologías&lt;/b&gt;&lt;br&gt;Go, Dijkstra, React, JWT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="420" y="152" width="360" height="90" as="geometry"/></mxCell><mxCell id="v7" value="&lt;b&gt;Responsabilidad&lt;/b&gt;&lt;br&gt;Elegir la base más cercana al siniestro y devolver la ruta y la distancia" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="420" y="254" width="360" height="90" as="geometry"/></mxCell><mxCell id="v8" value="&lt;b&gt;Entregable&lt;/b&gt;&lt;br&gt;Implementado y desplegado en Render&lt;br&gt;POST /api/v1/routes/optimal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="420" y="356" width="360" height="90" as="geometry"/></mxCell><mxCell id="v9" value="&lt;b&gt;Ejercicio 3&lt;/b&gt;&lt;br&gt;Préstamos de renta particular" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="800" y="80" width="360" height="60" as="geometry"/></mxCell><mxCell id="v10" value="&lt;b&gt;Tecnologías propuestas&lt;/b&gt;&lt;br&gt;Cloud Run, Cloud Tasks, Cloud Scheduler, MongoDB, SQL Server" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="800" y="152" width="360" height="90" as="geometry"/></mxCell><mxCell id="v11" value="&lt;b&gt;Responsabilidad&lt;/b&gt;&lt;br&gt;Evitar desembolsos duplicados y desacoplar al cliente de la latencia de INARI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="800" y="254" width="360" height="90" as="geometry"/></mxCell><mxCell id="v12" value="&lt;b&gt;Entregable&lt;/b&gt;&lt;br&gt;Diseño TO-BE (no implementado)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="800" y="356" width="360" height="90" as="geometry"/></mxCell><mxCell id="v13" value="&lt;b&gt;Relación entre ejercicios:&lt;/b&gt; 1 y 2 comparten el frontend React y la autenticación JWT. El ejercicio 3 es independiente: ni el traductor ni el cálculo de rutas participan en el desembolso." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="480" width="1120" height="60" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
